@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Control Center</title>
+<meta name="theme-color" content="#344054">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Control Center">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<script>
+(function(){
+  var EXEC="https://script.google.com/macros/s/AKfycbx-x7v8eMyxzrHDFnjnb9zyxdjHzhu9oPxNhVWy13VtrhBax3p71Frbvozpv-C5RYH-/exec";
+  var standalone=(window.matchMedia&&(window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches))||window.navigator.standalone===true;
+  if(standalone){ document.documentElement.className='launching'; location.replace(EXEC); }
+})();
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f2f4f7;color:#101828;-webkit-text-size-adjust:100%;display:flex;justify-content:center;padding:32px 16px}
+main{width:100%;max-width:440px;text-align:center}
+.logo{width:120px;height:120px;border-radius:28px;box-shadow:0 2px 8px rgba(16,24,40,.12);display:block;margin:8px auto 16px}
+h1{font-size:28px;font-weight:800;margin-bottom:6px}
+.sub{color:#475467;font-size:16px;margin-bottom:22px}
+.open{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:16px;background:#344054;color:#fff;font-size:19px;font-weight:800;text-decoration:none}
+.open:active{background:#1d2939}
+.how{margin-top:24px;background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:16px;text-align:left;font-size:15px;line-height:1.45;color:#344054}
+.how h2{font-size:16px;margin-bottom:8px;color:#101828}
+.how p+p{margin-top:8px}
+.launching .how{display:none}
+.note{margin-top:16px;color:#667085;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="icons/icon-192.png" width="120" height="120" alt="Q logo">
+<h1>Control Center</h1>
+<p class="sub">Private command center</p>
+<a class="open" id="open" href="https://script.google.com/macros/s/AKfycbx-x7v8eMyxzrHDFnjnb9zyxdjHzhu9oPxNhVWy13VtrhBax3p71Frbvozpv-C5RYH-/exec">Open Control Center</a>
+<section class="how" id="how">
+<h2>Install on your phone</h2>
+<p><b>Android Chrome:</b> ⋮ → Install app / Add to Home screen → Install.</p>
+<p><b>iPhone Safari:</b> Share → Add to Home Screen.</p>
+</section>
+<p class="note">Sign in with your Google account to open it.</p>
+</main>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});}
+</script>
+</body>
+</html>
